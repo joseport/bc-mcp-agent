@@ -110,3 +110,24 @@
 ### Number
 
 - 35 harness tests passing.
+
+## 2026-12-16 — Sandbox available
+
+### Did
+
+- A Business Central 29.2 sandbox now exists, on a trial tenant that a third party
+  lent for this project.
+- Added a `launch.json` example with placeholders and publish steps.
+- Added local Git hooks that block the tenant ID in commits and commit messages.
+
+### Broke
+
+- Nothing.
+
+### Learned
+
+- The `tenant` setting in `launch.json` targets a specific Microsoft Entra tenant.
+
+### Number
+
+- 0 commits containing the tenant ID in the Git history.

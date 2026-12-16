@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Publish: Microsoft cloud sandbox",
+      "type": "al",
+      "request": "launch",
+      "environmentType": "Sandbox",
+      "environmentName": "<environment-name>",
+      "tenant": "<tenant-id>",
+      "startupObjectType": "Page",
+      "startupObjectId": 50101
+    }
+  ]
+}

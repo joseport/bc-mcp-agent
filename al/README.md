@@ -15,6 +15,17 @@ Open `bc-mcp-agent.code-workspace` in VS Code, then run
 **AL: Download Symbols from Global Sources** once for each project. Build `app`
 before `test`: the test app reads the built app from `../app`.
 
+## Publish to your sandbox
+
+1. Copy `launch.example.json` to `app/.vscode/launch.json` and replace the two
+   placeholders. That file is git-ignored: never commit a tenant ID.
+2. Open `app/app.json` in VS Code and run **AL: Publish without debugging** (Ctrl+F5).
+3. On the **BC MCP Demo Data** page that opens, check that the company is CRONUS,
+   then run **Create Demo Data**.
+
+These steps have not been run yet. Settings reference:
+[Launch JSON file](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-launch-file).
+
 ## Matching rules
 
 - Source documents: unposted purchase invoices.

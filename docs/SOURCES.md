@@ -13,6 +13,7 @@ Pages fetched and checked on **2026-12-16**.
 - [Turn environment telemetry on or off](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-enable-application-insights)
 - [API page type](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-api-pagetype)
 - [Trial FAQ](https://learn.microsoft.com/en-us/dynamics365/business-central/trial-faq)
+- [Launch JSON file](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-launch-file)
 
 API v2.0 resources, read from the documentation source repository
 ([MicrosoftDocs/dynamics365smb-devitpro-pb](https://github.com/MicrosoftDocs/dynamics365smb-devitpro-pb)):

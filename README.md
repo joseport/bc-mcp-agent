@@ -4,8 +4,9 @@ A small AI agent on Microsoft Dynamics 365 Business Central that reviews pending
 purchase invoices against open purchase orders, proposes matches and reports
 mismatches. It connects through the Business Central MCP server.
 
-> **Status: planned.** The repository holds the project skeleton only. Nothing
-> has been built or tested against a Business Central environment yet.
+> **Status: in progress.** The AL apps compile and the evaluation harness passes
+> its offline tests. Nothing has been published or tested against a Business
+> Central environment yet.
 
 ## Design rules
 
