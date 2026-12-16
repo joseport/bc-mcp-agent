@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "businesscentral": {
+      "type": "http",
+      "url": "https://mcp.businesscentral.dynamics.com",
+      "headers": {
+        "TenantId": "<your-tenant-id>",
+        "EnvironmentName": "<your-sandbox-name>",
+        "Company": "<your-cronus-company-name>",
+        "ConfigurationName": "<your-mcp-configuration-name>"
+      }
+    }
+  }
+}
