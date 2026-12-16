@@ -1,0 +1,4 @@
+google-genai==3.10.0
+mcp==2.3.0
+msal==1.40.0
+PyYAML==6.0.5

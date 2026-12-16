@@ -21,6 +21,13 @@ jobs:
         with:
           globs: "**/*.md"
 
+      - name: Test the evaluation harness
+        working-directory: eval
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -t .
+
       - name: Lint YAML
         run: yamllint --strict .
 

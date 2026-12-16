@@ -15,5 +15,10 @@
 *.app
 *.g.xlf
 
+# Python and local test output
+__pycache__/
+.venv/
+eval/results-fake/
+
 # OS
 .DS_Store
