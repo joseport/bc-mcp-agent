@@ -14,6 +14,7 @@
 .snapshots/
 *.app
 *.g.xlf
+.coverage/
 
 # Python and local test output
 __pycache__/

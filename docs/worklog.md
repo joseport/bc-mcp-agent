@@ -206,3 +206,23 @@ answers were correct. One run is not a result.
 
 Median input tokens per run: 52,684 with standard API pages and 11,153 with the
 custom AL page.
+
+## 2026-12-16 — AL tests in the sandbox
+
+### What we did
+
+- Ran the AL tests from the VS Code Test Explorer.
+
+### What broke
+
+- The test app depended on Library Assert and Tests-TestLibraries, which were not
+  offered for installation in the online sandbox. It now depends on Application
+  Test Library, installed from the marketplace.
+
+### What I learned
+
+- A passing test reports no output in VS Code.
+
+### One real number
+
+11 of 11 tests passed.

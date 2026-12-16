@@ -6,7 +6,7 @@ mismatches. It connects through the Business Central MCP server.
 
 > **Status: in progress.** The AL app is published to a sandbox and its demo
 > results were read back through the Business Central MCP server. The evaluation
-> was run once with one model. The AL tests have not been run.
+> was run once with one model. The 11 AL tests passed in the sandbox.
 
 ## Why
 
@@ -138,7 +138,7 @@ Details, prompt injection risks and open items:
 | --- | --- | --- |
 | M0 | Repository skeleton and CI | Done |
 | M1 | Read-only MCP configuration with standard API pages and an MCP client (Claude Code) | Done |
-| M2 | AL extension: match candidates API page, permission set, demo data, tests | In progress |
+| M2 | AL extension: match candidates API page, permission set, demo data, tests | Done |
 | M3 | Security model, scripted MCP evaluation harness and results from real runs | In progress |
 | M4 | Setup guide, demo, reproduction from a clean clone | In progress |
 | M5 | Match proposal with human approval that creates a draft | Planned |
