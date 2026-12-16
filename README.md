@@ -18,7 +18,7 @@ mismatches. It connects through the Business Central MCP server.
 ## Roadmap
 
 | Milestone | Scope | Status |
-|---|---|---|
+| --- | --- | --- |
 | M0 | Repository skeleton and CI | In progress |
 | M1 | Read-only MCP configuration with standard API pages, VS Code client | Planned |
 | M2 | AL extension: match candidates API page, permission set, demo data, tests | Planned |

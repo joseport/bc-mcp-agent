@@ -29,7 +29,7 @@ API v2.0 resources, read from the documentation source repository
 Checked on the same date; to be confirmed against a real sandbox.
 
 | Topic | Conflict |
-|---|---|
+| --- | --- |
 | Headers in GitHub Copilot CLI | The overview says `EnvironmentName` can be omitted; the non-Microsoft hosts page says it is required. |
 | Headers in Copilot Studio | The overview says `TenantId` is required; the configuration and Copilot Studio pages say it is not. |
 | Headers in VS Code | The configuration page lists three omittable headers; the VS Code page lists four (it includes `ConfigurationName`, which is optional for every host). |
