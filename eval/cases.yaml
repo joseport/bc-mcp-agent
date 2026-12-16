@@ -1,7 +1,8 @@
-# Evaluation cases. Expected values come from al/app/src/DemoData and are not yet
-# verified against a sandbox. Scoring rules: eval/README.md.
-# Tool calls are written as operation:entitySet. The harness maps them to the
-# server's tool names, which have to be read from a real environment.
+# Evaluation cases. Expected statuses and amounts come from al/app/src/DemoData and
+# match the match candidates read through MCP from a BC 29.2 sandbox on 2026-12-16.
+# Scoring rules: eval/README.md.
+# Tool calls are written as operation:entitySet. They document the expected path
+# and are not scored.
 cases:
   - id: EV-01
     category: normal

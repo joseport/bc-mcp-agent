@@ -1,0 +1,40 @@
+# MCP configuration
+
+> **Status: working in a sandbox.** Checked on 2026-12-16 with Business Central 29.2
+> and Claude Code as the client. The exported configuration files are not here yet.
+
+## Configurations
+
+Both are read-only: only **Allow Read** is selected, **Unblock Edit Tools** is off
+and **Validate** reported no warnings.
+
+| Configuration | API pages | Purpose |
+| --- | --- | --- |
+| `BCMA-A` | Vendors (30010), purchase invoices (30042) and lines (30047), purchase orders (30066) and lines (30067) | The model does the matching |
+| `BCMA-B` | BCMA Match Candidates API (50100), vendors (30010) | AL does the matching |
+
+## Tools the server exposes
+
+| Configuration | Tool |
+| --- | --- |
+| `BCMA-A` | `List_Vendors_PAG30010` |
+| `BCMA-A` | `List_PurchaseInvoices_PAG30042` |
+| `BCMA-A` | `List_PurchaseInvoiceLines_PAG30047` |
+| `BCMA-A` | `List_PurchaseInvoiceLinesOfPurchaseInvoice_PAG30047` |
+| `BCMA-A` | `List_PurchaseOrders_PAG30066` |
+| `BCMA-A` | `List_PurchaseOrderLines_PAG30067` |
+| `BCMA-A` | `List_PurchaseOrderLinesOfPurchaseOrder_PAG30067` |
+| `BCMA-B` | `List_MatchCandidates_PAG50100` |
+| `BCMA-B` | `List_Vendors_PAG30010` |
+
+## Observed behaviour
+
+- A custom API page can be added to a configuration and is exposed as a tool.
+- No create, modify, delete or action tool is listed. Some tool descriptions still
+  say that they support full CRUD operations.
+- `List_PurchaseOrderLines_PAG30067` returned an error when called without a line or
+  document id. The `OfPurchaseOrder` variant takes the order id.
+- Unreleased orders and invoices have the status `Draft`.
+- The match status is returned as its caption, for example `Full Match`.
+- Text that tries to instruct the agent (vendor name, line description) reaches the
+  client unchanged.

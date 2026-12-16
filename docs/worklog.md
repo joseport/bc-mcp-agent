@@ -131,3 +131,27 @@
 ### Number
 
 - 0 commits containing the tenant ID in the Git history.
+
+## 2026-12-16 — First reads through MCP
+
+### Did
+
+- Published the AL app, created the demo data and two read-only MCP configurations.
+- Registered an Entra application and connected Claude Code to both configurations.
+- Read the match candidates and compared them with the expected results.
+
+### Broke
+
+- `claude mcp login` does not exist in the installed Claude Code 2.1.168. Signing in
+  from `/mcp` worked.
+- The generic purchase order lines tool failed without a parent document id.
+
+### Learned
+
+- A custom API page works as an MCP tool.
+- Unreleased orders are `Draft` in the standard API, so the evaluation prompt now
+  says what an open order is.
+
+### Number
+
+- 12 of 12 demo invoices returned the expected match status.

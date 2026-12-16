@@ -1,8 +1,9 @@
 # AL extension
 
-> **Status: compiles, not tested.** Both apps compile with AL compiler 18.1 against
-> Business Central 29.2 W1 symbols, with CodeCop and PerTenantExtensionCop. They have
-> not been published, and no test has been run.
+> **Status: published, unit tests not run.** Both apps compile with AL compiler 18.1
+> against Business Central 29.2 W1 symbols, with CodeCop and PerTenantExtensionCop.
+> The main app was published to a 29.2 sandbox and the demo results below were read
+> back through MCP. The AL tests have not been run.
 
 ## Projects
 
@@ -23,7 +24,7 @@ before `test`: the test app reads the built app from `../app`.
 3. On the **BC MCP Demo Data** page that opens, check that the company is CRONUS,
    then run **Create Demo Data**.
 
-These steps have not been run yet. Settings reference:
+Settings reference:
 [Launch JSON file](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-launch-file).
 
 ## Matching rules
@@ -58,7 +59,8 @@ still free text, so they remain a prompt injection risk.
 ## Demo data
 
 In a sandbox, open the **BC MCP Demo Data** page and run **Create Demo Data**.
-It needs a CRONUS company. These are the **expected** results, not yet verified.
+It needs a CRONUS company. On 2026-12-16 the `matchCandidates` tool returned these
+statuses for all 12 demo invoices. CRONUS also has its own unposted invoices.
 
 | Vendor | Vendor invoice no. | Expected status | Scenario |
 | --- | --- | --- | --- |
