@@ -2,7 +2,7 @@
 
 ## 2026-12-16
 
-**Did**
+### Did
 
 - Checked the Business Central MCP server, trial and Copilot Studio documentation
   and recorded the pages in [SOURCES.md](SOURCES.md).
@@ -11,13 +11,13 @@
 - Started M2: project files for the AL app and the AL test app. Nothing is
   compiled yet.
 
-**Broke**
+### Broke
 
 - The first local Markdown lint run reported 10 table style issues in 2 files.
   Fixed.
 - No Business Central trial yet: sign-up needs a work or school account.
 
-**Learned**
+### Learned
 
 - The built-in default MCP configuration gives read-only access to all API pages
   the signed-in user can read.
@@ -26,6 +26,6 @@
 - AL symbols can be downloaded from Microsoft's public feeds without a Business
   Central environment.
 
-**Number**
+### Number
 
 - 10 Markdown lint issues found and fixed before the first CI run.
