@@ -155,3 +155,30 @@
 ### Number
 
 - 12 of 12 demo invoices returned the expected match status.
+
+## 2026-12-16 — Claude Code as the evaluated agent
+
+### What we did
+
+- Replaced Gemini with Claude Code in print mode, isolated from user settings,
+  plugins and built-in tools.
+- Ran EV-01 once per variant against the sandbox through the harness functions,
+  and once through `harness.run` against the fake server.
+
+### What broke
+
+- The `claude` command line had an invalid sign-in token while `auth status` said
+  it was signed in. Signing in again fixed it.
+- On Claude Code 2.1.168, allowing `mcp__<server>__List_*` did not grant the tools
+  and every read was denied. The harness now allows the server and stops if it
+  offers anything but reads, or if a read is denied.
+
+### What I learned
+
+- The MCP sign-in made in an interactive session was reused by the script, with a
+  temporary configuration file that has the same server name, headers and client.
+
+### One real number
+
+EV-01, one run each: variant A used 6 tool calls and variant B 3, and both
+answers were correct. One run is not a result.

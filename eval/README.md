@@ -1,7 +1,8 @@
 # Evaluation
 
-> **Status: the harness is tested offline only.** A first isolated Claude Code run
-> stopped at sign-in, so there are no results yet.
+> **Status: working, no results yet.** On 2026-12-16 one case (EV-01) was run once
+> in each variant against a BC 29.2 sandbox, as a smoke test. The full evaluation
+> has not been run.
 
 ## Harness requirements
 
@@ -40,7 +41,8 @@ answer. A run is isolated like this:
 | `--setting-sources ""`, `--disable-slash-commands` | No user or project settings, plugins or skills |
 | `--tools ""` | No built-in tools: no terminal, files or web |
 | `--strict-mcp-config`, `--mcp-config` | Only the one server of the variant |
-| `--permission-mode dontAsk`, `--allowedTools` | Only its `List_` tools can run |
+| `--permission-mode dontAsk`, `--allowedTools` | Only the tools of that server can run |
+| Start check | The run stops if the server offers anything but `List_` tools, or if any other tool is present |
 | `--system-prompt` | [system-prompt.md](system-prompt.md) replaces the default prompt |
 | Empty working folder, auto memory off | The agent cannot read the cases |
 | Clean environment | No API key is inherited |
@@ -86,8 +88,8 @@ the missing number is mentioned.
 
 ## Running it
 
-Not yet verified against a tenant. Run from `eval/`. You need Claude Code with a
-Claude subscription.
+Run from `eval/`. You need Claude Code with a Claude subscription. The steps below
+have not yet been reproduced from a clean clone.
 
 ```bash
 python3 -m venv .venv

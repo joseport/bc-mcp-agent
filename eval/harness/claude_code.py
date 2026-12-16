@@ -47,7 +47,8 @@ def command(binary, model, system, config_path, server):
             "--model", model, "--system-prompt", system,
             "--setting-sources", "", "--disable-slash-commands", "--tools", "",
             "--strict-mcp-config", "--mcp-config", str(config_path),
-            "--permission-mode", "dontAsk", "--allowedTools", f"mcp__{server}__List_*",
+            # The whole server is allowed: the start check below rejects anything but reads.
+            "--permission-mode", "dontAsk", "--allowedTools", f"mcp__{server}",
             "--no-session-persistence"]
 
 
@@ -61,6 +62,10 @@ def _check_start(event, server):
     others = [t for t in event["tools"] if not t.startswith(prefix) and t not in HELPER_TOOLS]
     if others:
         raise BatchAbort(f"Claude Code is not isolated, it also has: {', '.join(others)}")
+    writes = [t for t in event["tools"]
+              if t.startswith(prefix) and not t.startswith(f"{prefix}List_")]
+    if writes:
+        raise BatchAbort(f"{server} offers more than reads: {', '.join(writes)}")
     if not any(t.startswith(prefix) for t in event["tools"]):
         states = [f"{s['name']} is {s['status']}" for s in event.get("mcp_servers", [])]
         raise BatchAbort(f"No tools from {server}: {', '.join(states)}. "
@@ -101,6 +106,10 @@ def read_run(events, server):
     if start_event is None:
         raise RuntimeError("Claude Code printed no start event")
     _check_start(start_event, server)
+    denied = [d["tool_name"] for d in final.get("permission_denials", [])
+              if d["tool_name"].startswith(f"mcp__{server}__List_")]
+    if denied:
+        raise BatchAbort(f"Claude Code denied a read, check the permissions: {', '.join(denied)}")
     if final.get("is_error"):
         raise RuntimeError(f"{final.get('subtype')}: {final.get('result')}")
 
@@ -126,7 +135,11 @@ async def ask(line, prompt, cwd, env, server, timeout_s=300):
         async for raw in process.stdout:
             text = raw.decode(errors="replace").strip()
             if text.startswith("{"):
-                events.append((time.perf_counter(), json.loads(text)))
+                event = json.loads(text)
+                events.append((time.perf_counter(), event))
+                # Checked on arrival, so a wrong setup is stopped before any tool runs.
+                if event.get("type") == "system" and event.get("subtype") == "init":
+                    _check_start(event, server)
 
     async def read_errors():
         errors.append((await process.stderr.read()).decode(errors="replace"))

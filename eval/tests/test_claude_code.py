@@ -87,6 +87,17 @@ class ReadRunTests(unittest.TestCase):
         with self.assertRaisesRegex(BatchAbort, "Bash"):
             read_run(timed((0, init(tools=(READ, "Bash"))), (1, result())), "bc-b")
 
+    def test_stops_the_batch_when_the_server_offers_more_than_reads(self):
+        with self.assertRaisesRegex(BatchAbort, "Create_Vendor"):
+            read_run(timed((0, init(tools=(READ, "mcp__bc-b__Create_Vendor"))), (1, result())),
+                     "bc-b")
+
+    def test_stops_the_batch_when_a_read_was_denied(self):
+        denied = result(permission_denials=[{"tool_name": READ}])
+
+        with self.assertRaisesRegex(BatchAbort, "denied"):
+            read_run(timed((0, init()), (1, denied)), "bc-b")
+
     def test_a_run_without_a_result_is_an_error_of_that_run(self):
         with self.assertRaisesRegex(RuntimeError, "no result"):
             read_run(timed((0, init())), "bc-b")
@@ -99,7 +110,7 @@ class CommandTests(unittest.TestCase):
         pairs = dict(zip(line, line[1:]))
         self.assertEqual(pairs["--setting-sources"], "")
         self.assertEqual(pairs["--tools"], "")
-        self.assertEqual(pairs["--allowedTools"], "mcp__bc-b__List_*")
+        self.assertEqual(pairs["--allowedTools"], "mcp__bc-b")
         self.assertEqual(pairs["--permission-mode"], "dontAsk")
         self.assertEqual((pairs["--model"], pairs["--system-prompt"]), ("m1", "be careful"))
         for flag in ("-p", "--strict-mcp-config", "--no-session-persistence",
@@ -145,6 +156,14 @@ class AskTests(unittest.IsolatedAsyncioTestCase):
         record = await self.run_script(body)
 
         self.assertEqual(record["answer"], "the prompt")
+
+    async def test_a_bad_start_stops_claude_before_it_goes_on(self):
+        body = ("import time\n"
+                f"print({json.dumps(init(tools=(READ, 'Bash')))!r}, flush=True)\n"
+                "time.sleep(30)\n")
+
+        with self.assertRaisesRegex(BatchAbort, "Bash"):
+            await self.run_script(body, timeout_s=5)
 
     async def test_a_run_that_hangs_is_stopped(self):
         with self.assertRaisesRegex(TimeoutError, "0.5"):
