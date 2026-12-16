@@ -62,3 +62,4 @@
   compares headings under the same parent.
 - Chose the Gemini free tier as the first model provider for the evaluation, and
   added the GitHub remote.
+- Pushed to GitHub. The first CI run passed, which closes M0.
