@@ -50,3 +50,11 @@ Checked on 2026-12-16 against Claude Code 2.1.168.
 - [MCP](https://code.claude.com/docs/en/mcp)
 - [Permissions](https://code.claude.com/docs/en/permissions)
 - [Environment variables](https://code.claude.com/docs/en/env-vars)
+
+## AL testing
+
+Checked on 2026-12-16.
+
+- [Testing the application](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-testing-application)
+- [Run AL tests from Visual Studio Code](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-explorer-vscode)
+- [Install and run the Test Toolkit](https://learn.microsoft.com/en-us/training/modules/introduction-test-automation/3-install-run-test-toolkit)

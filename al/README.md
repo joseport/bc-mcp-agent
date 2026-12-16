@@ -79,6 +79,17 @@ statuses for all 12 demo invoices. CRONUS also has its own unposted invoices.
 
 ## Tests to run in the sandbox
 
-All 11 tests in `test/src/BCMAInvoiceMatcherTests.Codeunit.al` need a sandbox with
-the Microsoft test apps installed. TODO(José): publish both apps, run the tests and
-record the result here.
+All 11 tests in `test/src/BCMAInvoiceMatcherTests.Codeunit.al` run in a sandbox.
+The test app depends on Microsoft's **Library Assert** and **Tests-TestLibraries**,
+which must be installed there first. Microsoft documents installing them mostly for
+containers; the steps for an online sandbox are **not verified** here.
+
+1. In the sandbox, open **Extension Management** and check whether the two
+   libraries are installed. If not, look for them under **Manage > AppSource Apps**.
+2. Copy `launch.example.json` to `test/.vscode/launch.json` and fill it in.
+3. Run **AL: Download Symbols** for the test project.
+4. Open the **Testing** view of VS Code and run the tests with the
+   **Publish & Run** profile
+   ([Test Explorer](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-explorer-vscode)).
+
+TODO(José): record the result here.
