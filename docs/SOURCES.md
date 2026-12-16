@@ -10,6 +10,7 @@ Pages fetched and checked on **2026-12-16**.
 - [Connect from non-Microsoft hosts](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/use-mcp-server-non-microsoft)
 - [Create agents in Copilot Studio](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/create-agent-in-copilot-studio)
 - [MCP server tool call telemetry](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-mcp-server-trace)
+- [Turn environment telemetry on or off](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-enable-application-insights)
 - [API page type](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-api-pagetype)
 - [Trial FAQ](https://learn.microsoft.com/en-us/dynamics365/business-central/trial-faq)
 
