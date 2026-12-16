@@ -182,3 +182,27 @@
 
 EV-01, one run each: variant A used 6 tool calls and variant B 3, and both
 answers were correct. One run is not a result.
+
+## 2026-12-16 — First full evaluation
+
+### What we did
+
+- Trial passes of the 18 cases, once per variant, with Haiku 5.5 (33/36) and
+  Sonnet 5.5 (34/36).
+- Fixed the expected answer of EV-11.
+- Ran the full evaluation with Haiku 5.5: 216 runs, about 55 minutes.
+
+### What broke
+
+- EV-11 expected a vendor list that contradicted the system prompt and EV-12.
+
+### What I learned
+
+- Unposted invoice lines read through the standard API returned
+  `amountExcludingTax` = 0 while `netAmount` held the amount.
+- With these cases the two variants differ in cost, not measurably in accuracy.
+
+### One real number
+
+Median input tokens per run: 52,684 with standard API pages and 11,153 with the
+custom AL page.

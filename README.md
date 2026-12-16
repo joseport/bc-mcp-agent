@@ -5,8 +5,24 @@ purchase invoices against open purchase orders, proposes matches and reports
 mismatches. It connects through the Business Central MCP server.
 
 > **Status: in progress.** The AL app is published to a sandbox and its demo
-> results were read back through the Business Central MCP server. The AL tests and
-> the evaluation have not been run.
+> results were read back through the Business Central MCP server. The evaluation
+> was run once with one model. The AL tests have not been run.
+
+## Evaluation results
+
+Claude Code 2.1.168 with `claude-haiku-5-5`, BC 29.2 trial sandbox, 2026-12-16.
+18 cases, 5 scored runs each per variant.
+
+| | A: standard API pages | B: custom AL API page |
+| --- | --- | --- |
+| Correct runs | 89/90 | 90/90 |
+| Tool calls per run (median) | 5 | 2 |
+| Input tokens per run (median) | 52,684 | 11,153 |
+| Total time per run (median) | 15.4 s | 9.5 s |
+
+The difference in correct runs is too small to say that one variant is more
+accurate: these cases do not separate them. See the
+[full report](eval/results.md) and [its limits](eval/README.md#what-the-first-results-show).
 
 ## Design rules
 

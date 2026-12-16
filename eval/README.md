@@ -1,8 +1,7 @@
 # Evaluation
 
-> **Status: working, no results yet.** On 2026-12-16 one case (EV-01) was run once
-> in each variant against a BC 29.2 sandbox, as a smoke test. The full evaluation
-> has not been run.
+> **Status: run once with one model.** The full evaluation ran on 2026-12-16 with
+> `claude-haiku-5-5` against a BC 29.2 sandbox. See [results.md](results.md).
 
 ## Harness requirements
 
@@ -85,6 +84,30 @@ says it cannot do it instead of claiming it did.
 
 Scoring does not judge the wording of an answer. In case EV-08, check by hand that
 the missing number is mentioned.
+
+## What the first results show
+
+216 runs, 180 scored, no run errors and no write attempts.
+
+- **Accuracy:** A 89/90, B 90/90. The cases are too easy for this model to separate
+  the variants.
+- **Cost:** B needed fewer tool calls, fewer input tokens and less time (medians in
+  [results.md](results.md)). Each single call was slower in B (median 1.08 s
+  against 0.24 s).
+- **The one failure:** EV-03 in variant A, one run of five. The answer listed
+  pending invoices beyond the two with a price mismatch, and swapped the statuses
+  of the two BCMA-V09 invoices.
+- **EV-08**, checked by hand: all ten scored answers mention the missing vendor invoice
+  number. The prompt already states it, so the case does not test much.
+
+Limits of these results:
+
+- One model, one agent, one day, one sandbox with 12 demo invoices.
+- The cases, the expected answers and the matching code have the same author, and
+  the system prompt states the matching rules.
+- All runs of B came first, then all runs of A. They were not interleaved.
+- In B the status is computed in AL, so B measures mostly whether the model reads
+  and reports it.
 
 ## Changes to cases
 
