@@ -63,3 +63,25 @@
 - Chose the Gemini free tier as the first model provider for the evaluation, and
   added the GitHub remote.
 - Pushed to GitHub. The first CI run passed, which closes M0.
+
+## 2026-12-16 (evaluation cases and security model)
+
+### Did
+
+- Wrote 18 evaluation cases, the empty results template and the scoring rules.
+- Wrote the first version of the security model.
+
+### Broke
+
+- Nothing.
+
+### Learned
+
+- The MCP telemetry event records which tool was called, but its documented
+  dimensions include neither arguments nor returned data.
+- The MCP configuration name is a client header, so only Business Central
+  permissions hold against a user who edits the client file.
+
+### Number
+
+- 18 evaluation cases written, 0 run.
