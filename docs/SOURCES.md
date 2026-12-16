@@ -1,0 +1,35 @@
+# Sources
+
+Pages fetched and checked on **2026-12-16**.
+
+## Business Central
+
+- [MCP overview](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/mcp-overview)
+- [Configure the MCP server](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/configure-mcp-server)
+- [Connect from Visual Studio Code](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/use-mcp-server-in-vscode)
+- [Connect from non-Microsoft hosts](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/use-mcp-server-non-microsoft)
+- [Create agents in Copilot Studio](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/create-agent-in-copilot-studio)
+- [MCP server tool call telemetry](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-mcp-server-trace)
+- [API page type](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-api-pagetype)
+- [Trial FAQ](https://learn.microsoft.com/en-us/dynamics365/business-central/trial-faq)
+
+API v2.0 resources, read from the documentation source repository
+([MicrosoftDocs/dynamics365smb-devitpro-pb](https://github.com/MicrosoftDocs/dynamics365smb-devitpro-pb)):
+
+- [purchaseInvoice](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/resources/dynamics_purchaseinvoice)
+- [purchaseInvoiceLine](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/resources/dynamics_purchaseinvoiceline)
+- [purchaseOrderLine](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/resources/dynamics_purchaseorderline)
+
+## Copilot Studio
+
+- [Get access to Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions)
+
+## Where the documentation disagrees
+
+Checked on the same date; to be confirmed against a real sandbox.
+
+| Topic | Conflict |
+|---|---|
+| Headers in GitHub Copilot CLI | The overview says `EnvironmentName` can be omitted; the non-Microsoft hosts page says it is required. |
+| Headers in Copilot Studio | The overview says `TenantId` is required; the configuration and Copilot Studio pages say it is not. |
+| Headers in VS Code | The configuration page lists three omittable headers; the VS Code page lists four (it includes `ConfigurationName`, which is optional for every host). |
