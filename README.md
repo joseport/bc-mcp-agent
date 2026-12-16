@@ -21,7 +21,7 @@ mismatches. It connects through the Business Central MCP server.
 | --- | --- | --- |
 | M0 | Repository skeleton and CI | In progress |
 | M1 | Read-only MCP configuration with standard API pages, VS Code client | Planned |
-| M2 | AL extension: match candidates API page, permission set, demo data, tests | Planned |
+| M2 | AL extension: match candidates API page, permission set, demo data, tests | In progress |
 | M3 | Security model and evaluation on real runs | Planned |
 | M4 | Setup guide, demo, reproduction from a clean clone | Planned |
 | M5 | Match proposal with human approval that creates a draft | Planned |

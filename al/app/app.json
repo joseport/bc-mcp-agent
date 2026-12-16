@@ -1,0 +1,26 @@
+{
+  "id": "310d45d8-8220-49e8-8053-d1cf74323270",
+  "name": "BC MCP Invoice Matching",
+  "brief": "Match candidates between purchase invoices and purchase orders for an MCP agent.",
+  "description": "Read-only matching logic and API page used by the bc-mcp-agent project.",
+  "publisher": "José Tavares",
+  "version": "0.1.0.0",
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "dependencies": [],
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ]
+}

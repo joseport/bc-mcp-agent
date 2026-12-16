@@ -1,0 +1,45 @@
+{
+  "id": "2afdcddd-ef57-4987-912c-fde1177a28ac",
+  "name": "BC MCP Invoice Matching Tests",
+  "brief": "Tests for BC MCP Invoice Matching.",
+  "description": "AL Test Framework tests for the matching logic.",
+  "publisher": "José Tavares",
+  "version": "0.1.0.0",
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "dependencies": [
+    {
+      "id": "310d45d8-8220-49e8-8053-d1cf74323270",
+      "name": "BC MCP Invoice Matching",
+      "publisher": "José Tavares",
+      "version": "0.1.0.0"
+    },
+    {
+      "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+      "name": "Library Assert",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "name": "Tests-TestLibraries",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    }
+  ],
+  "idRanges": [
+    {
+      "from": 50150,
+      "to": 50199
+    }
+  ]
+}
