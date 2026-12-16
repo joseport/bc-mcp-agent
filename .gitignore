@@ -1,0 +1,19 @@
+# Secrets and local settings (never commit)
+.env
+.env.*
+!.env.example
+.vscode/launch.json
+.vscode/mcp.json
+**/.vscode/launch.json
+**/.vscode/rad.json
+
+# AL build artifacts and downloaded symbols
+.alpackages/
+.alcache/
+.altemplates/
+.snapshots/
+*.app
+*.g.xlf
+
+# OS
+.DS_Store
