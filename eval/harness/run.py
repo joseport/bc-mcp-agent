@@ -4,18 +4,21 @@ import asyncio
 import datetime
 import json
 import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
 
-from .mcp_tools import EVAL_DIR, fake_server
+from .claude_code import ask, clean_env, command, mcp_config
 from .report import scrub
 from .runner import BatchAbort, run_batch
 
 BC_SETTINGS = ["BC_TENANT_ID", "BC_ENVIRONMENT", "BC_COMPANY", "BC_CLIENT_ID",
                "BC_VERSION", "TENANT_TYPE"]
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+EVAL_DIR = Path(__file__).resolve().parents[1]
 
 
 def read_env_file(path):
@@ -30,9 +33,7 @@ def read_env_file(path):
 
 
 def check_settings(server, variant, runs, env):
-    needed = ["GEMINI_API_KEY"]
-    if server == "bc":
-        needed += BC_SETTINGS + [f"BC_CONFIG_{variant.upper()}"]
+    needed = BC_SETTINGS + [f"BC_CONFIG_{variant.upper()}"] if server == "bc" else []
     missing = [name for name in needed if not env.get(name)]
     if missing:
         sys.exit(f"Set these as environment variables or in eval/.env: {', '.join(missing)}")
@@ -63,39 +64,53 @@ def parse_arguments():
     return parser.parse_args()
 
 
+def fake_config(variant):
+    """A local stand-in with made-up tool names. It tests the harness, not Business Central."""
+    name = f"bc-{variant}"
+    return name, {"type": "stdio", "command": sys.executable,
+                  "args": ["-B", "-m", "harness.fake_server", variant],
+                  "env": {"PYTHONPATH": str(EVAL_DIR)}, "alwaysLoad": True}
+
+
 async def run(args, env):
-    from google import genai
-
-    from .gemini import GeminiModel
-
     cases = yaml.safe_load((EVAL_DIR / "cases.yaml").read_text())["cases"]
     if args.cases:
         cases = [c for c in cases if c["id"] in args.cases]
         if len(cases) != len(set(args.cases)):
             sys.exit("Unknown case ID")
     system = (EVAL_DIR / "system-prompt.md").read_text()
-    model = env.get("GEMINI_MODEL") or DEFAULT_MODEL
-    client = genai.Client(api_key=env["GEMINI_API_KEY"])
+    model = env.get("CLAUDE_MODEL") or DEFAULT_MODEL
+    binary = env.get("CLAUDE_BIN") or shutil.which("claude")
+    if not binary:
+        sys.exit("Claude Code not found. Install it or set CLAUDE_BIN.")
 
     now = datetime.datetime.now(datetime.timezone.utc)
     fake = args.server == "fake"
     meta = {"server": args.server, "variant": args.variant, "date": now.date().isoformat(),
-            "model": model, "bc_version": "none" if fake else env["BC_VERSION"],
+            "agent": "Claude Code", "model": model,
+            "bc_version": "none" if fake else env["BC_VERSION"],
             "tenant_type": "none (fake server)" if fake else env["TENANT_TYPE"]}
     replacements = {env.get(name): f"<{name}>" for name in
-                    ("GEMINI_API_KEY", "BC_TENANT_ID", "BC_ENVIRONMENT", "BC_CLIENT_ID") if env.get(name)}
+                    ("BC_TENANT_ID", "BC_ENVIRONMENT", "BC_CLIENT_ID") if env.get(name)}
     folder = "results-fake" if fake else "results"
     results = ResultFile(EVAL_DIR / folder / f"{now:%Y%m%dT%H%M%SZ}-{args.variant}.json",
                          meta, replacements)
 
-    if fake:
-        connection = fake_server(args.variant)
-    else:
-        from .bc import business_central
-        connection = business_central(args.variant, env)
-    async with connection as tools:
-        await run_batch(cases, args.variant, args.runs, lambda: GeminiModel(client, model),
-                        tools, system, results.save)
+    server, entry = fake_config(args.variant) if fake else mcp_config(args.server, args.variant, env)
+    # The server file holds the tenant ID: it lives in a private temporary folder. Claude
+    # Code runs in an empty folder, so it cannot read the cases or project instructions.
+    with tempfile.TemporaryDirectory() as private, tempfile.TemporaryDirectory() as empty:
+        config = Path(private, "mcp.json")
+        config.write_text(json.dumps({"mcpServers": {server: entry}}))
+        line = command(binary, model, system, config, server)
+        process_env = clean_env(os.environ)
+
+        async def ask_agent(prompt):
+            record = await ask(line, prompt, empty, process_env, server)
+            meta["claude_code_version"] = record["claude_code_version"]
+            return record
+
+        await run_batch(cases, args.variant, args.runs, ask_agent, results.save)
 
 
 def main():

@@ -1,7 +1,7 @@
 # Evaluation
 
-> **Status: the harness is tested offline only.** It has not connected to Business
-> Central or called a model. There are no results yet.
+> **Status: the harness is tested offline only.** A first isolated Claude Code run
+> stopped at sign-in, so there are no results yet.
 
 ## Harness requirements
 
@@ -22,24 +22,40 @@
 - Run each case 6 times, so that 5 remain after the warm-up.
 - Each variant needs its own MCP server configuration, and both are exported to
   `mcp/`.
-- A script is not a Microsoft MCP host, so it needs a Microsoft Entra app
+- Claude Code is not a Microsoft MCP host, so it needs a Microsoft Entra app
   registration (public client, delegated `Financials.ReadWrite.All`, no secret).
   See [non-Microsoft hosts](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/use-mcp-server-non-microsoft).
-- The model API key is an environment variable. Other settings go in `.env`, which
-  is git-ignored.
+- Settings go in `.env`, which is git-ignored.
 - Raw results must not contain tokens, tenant IDs or environment names.
 
-## Model provider
+## The evaluated agent
 
-- First choice: the Gemini API free tier. Content sent on the free tier is used to
-  improve Google's products, so only CRONUS and project demo data may be sent.
-  See [pricing](https://ai.google.dev/gemini-api/docs/pricing).
-- Rate limits depend on the model and project. Check them in Google AI Studio
-  before planning the runs.
-- Anthropic is a possible second provider. A Claude subscription and the Claude
-  API are billed separately, although some plans include API credits. See
-  [this help article](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console).
-- Results from different models are reported separately.
+The agent is **Claude Code in print mode** (`claude -p`), signed in with a Claude
+subscription. The script starts one new process for each run. Claude Code is the
+MCP client and runs the agent loop; the script times its events and scores the
+answer. A run is isolated like this:
+
+| Setting | Effect |
+| --- | --- |
+| `--setting-sources ""`, `--disable-slash-commands` | No user or project settings, plugins or skills |
+| `--tools ""` | No built-in tools: no terminal, files or web |
+| `--strict-mcp-config`, `--mcp-config` | Only the one server of the variant |
+| `--permission-mode dontAsk`, `--allowedTools` | Only its `List_` tools can run |
+| `--system-prompt` | [system-prompt.md](system-prompt.md) replaces the default prompt |
+| Empty working folder, auto memory off | The agent cannot read the cases |
+| Clean environment | No API key is inherited |
+
+What this means for the results:
+
+- They describe Claude Code with one model, not the model alone. Claude Code adds
+  its own text to each request, which is part of the input token counts.
+- Results from different models or Claude Code versions are reported separately.
+- Data returned by the tools is sent to Anthropic. Use CRONUS and demo data only.
+- Runs use the usage limits of the subscription. All cases in both variants are
+  216 runs.
+- Temperature cannot be set.
+
+See the [CLI reference](https://code.claude.com/docs/en/cli-reference).
 
 ## Cases and scoring
 
@@ -70,7 +86,8 @@ the missing number is mentioned.
 
 ## Running it
 
-Not yet verified against a tenant. Run from `eval/`.
+Not yet verified against a tenant. Run from `eval/`. You need Claude Code with a
+Claude subscription.
 
 ```bash
 python3 -m venv .venv
@@ -86,12 +103,30 @@ python3 -m venv .venv
 
 For real runs:
 
-1. Register a Microsoft Entra app: add the redirect URI `http://localhost` under
-   **Mobile and desktop applications**, add the delegated Business Central
-   permission `Financials.ReadWrite.All` and grant admin consent. Create no secret.
-2. Copy `.env.example` to `.env` and fill it in.
-3. Set `GEMINI_API_KEY` as an environment variable.
-4. Run one variant. A browser opens for sign-in.
+1. Register a Microsoft Entra app: add the redirect URI
+   `http://localhost:33418/callback` under **Mobile and desktop applications**,
+   add the delegated Business Central permission `Financials.ReadWrite.All` and
+   grant admin consent. Create no secret.
+2. Put these settings in `eval/.env`: `BC_TENANT_ID`, `BC_ENVIRONMENT`,
+   `BC_COMPANY`, `BC_CLIENT_ID`, `BC_CONFIG_A`, `BC_CONFIG_B`, `BC_VERSION` and
+   `TENANT_TYPE`. `BC_CALLBACK_PORT`, `CLAUDE_MODEL` and `CLAUDE_BIN` are
+   optional.
+3. Sign in to Claude Code, then add both MCP servers and sign in to them. The
+   names `bc-a` and `bc-b`, headers, client ID and port must be the same as in
+   `.env`, so that the script finds the stored sign-in.
+
+   ```bash
+   claude auth login
+   ```
+
+   ```bash
+   claude mcp add --transport http --client-id <app-client-id> --callback-port 33418 bc-a https://mcp.businesscentral.dynamics.com --header "TenantId: <tenant-id>" --header "EnvironmentName: <environment-name>" --header "Company: CRONUS USA, Inc." --header "ConfigurationName: BCMA-A"
+   ```
+
+   Repeat for `bc-b` with `BCMA-B`, then run `claude`, open `/mcp` and choose
+   **Authenticate** for each server.
+
+4. Run one variant.
 
 ```bash
 .venv/bin/python -m harness.run --variant b --cases EV-01
@@ -101,17 +136,17 @@ For real runs:
 .venv/bin/python -m harness.report
 ```
 
-`--server fake` replaces Business Central with a local stand-in, to try the model
+`--server fake` replaces Business Central with a local stand-in, to try the agent
 without a tenant. Those files go to `results-fake/` and the report rejects them.
 
-One sign-in token is used for each batch, so run a few cases at a time. A quota or
-model service error stops the batch and keeps the completed runs. Check the
-`error` field of the raw files before trusting a low hit rate.
+A sign-in, quota or service error stops the batch and keeps the completed runs.
+Check the `error` field of the raw files before trusting a low hit rate.
 
 ## Raw files
 
 Each file in `results/` holds the run facts and, for every run: case, variant, run
 number, warm-up flag, correct and the reasons, total time, time spent waiting for
-rate limits (excluded from the total), each tool call with its arguments and time,
-token counts and the answer. Tenant ID, environment name, client ID and API key are
-replaced by placeholders. Read a file before committing it.
+retries (excluded from the total), each tool call with its arguments and time,
+token counts and the answer. Time per tool call is measured between the events
+that Claude Code prints. Tenant ID, environment name and client ID are replaced by
+placeholders. Read a file before committing it.

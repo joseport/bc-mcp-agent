@@ -37,6 +37,12 @@ class RenderTests(unittest.TestCase):
         text = render([batch(record()), batch(record(), model="m2")])
         self.assertEqual(text.count("## Model "), 2)
 
+    def test_claude_code_versions_are_reported_separately(self):
+        text = render([batch(record(), claude_code_version="2.1.0"),
+                       batch(record(), claude_code_version="2.2.0")])
+        self.assertEqual(text.count("## Model "), 2)
+        self.assertIn("- Agent: Claude Code 2.1.0", text)
+
     def test_data_from_the_fake_server_is_rejected(self):
         with self.assertRaises(ValueError):
             render([batch(record(), server="fake")])

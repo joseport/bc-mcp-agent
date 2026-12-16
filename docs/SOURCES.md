@@ -40,3 +40,13 @@ Checked on the same date; to be confirmed against a real sandbox.
 
 - [Protected resource metadata](https://mcp.businesscentral.dynamics.com/.well-known/oauth-protected-resource):
   public endpoint that lists the scope the evaluation script requests.
+
+## Claude Code
+
+Checked on 2026-12-16 against Claude Code 2.1.168.
+
+- [CLI reference](https://code.claude.com/docs/en/cli-reference)
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless)
+- [MCP](https://code.claude.com/docs/en/mcp)
+- [Permissions](https://code.claude.com/docs/en/permissions)
+- [Environment variables](https://code.claude.com/docs/en/env-vars)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from harness.run import ResultFile, check_settings, read_env_file
 
-FULL = {"GEMINI_API_KEY": "k", "BC_TENANT_ID": "tid-1", "BC_ENVIRONMENT": "MySandbox",
+FULL = {"BC_TENANT_ID": "tid-1", "BC_ENVIRONMENT": "MySandbox",
         "BC_COMPANY": "CRONUS", "BC_CLIENT_ID": "cid-1", "BC_CONFIG_A": "A", "BC_CONFIG_B": "B",
         "BC_VERSION": "29.2", "TENANT_TYPE": "trial sandbox"}
 
@@ -28,8 +28,8 @@ class SettingsTests(unittest.TestCase):
             check_settings("bc", "a", 5, FULL)
         check_settings("bc", "a", 6, FULL)
 
-    def test_the_fake_server_needs_only_the_model_key(self):
-        check_settings("fake", "b", 1, {"GEMINI_API_KEY": "k"})
+    def test_the_fake_server_needs_no_settings(self):
+        check_settings("fake", "b", 1, {})
 
 
 class ResultFileTests(unittest.TestCase):

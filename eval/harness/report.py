@@ -37,12 +37,13 @@ def _spread(values, digits):
             f"({min(values):.{digits}f} to {max(values):.{digits}f})")
 
 
-def _section(model, bc_version, tenant_type, dates, runs):
+def _section(model, version, bc_version, tenant_type, dates, runs):
     by_variant = {v: [r for r in runs if r["variant"] == v] for v in VARIANTS}
     # A run that failed with an error has no timings or token counts to report.
     done = {v: [r for r in rs if not r.get("error")] for v, rs in by_variant.items()}
 
     lines = [f"## Model {model}", "",
+             f"- Agent: Claude Code {version}",
              f"- Dates: {', '.join(sorted(dates))}",
              f"- Business Central version: {bc_version}",
              f"- Tenant type: {tenant_type}",
@@ -82,7 +83,8 @@ def render(batches):
         meta = batch["meta"]
         if meta["server"] != "bc":
             raise ValueError("Only runs against Business Central can be reported")
-        key = (meta["model"], meta["bc_version"], meta["tenant_type"])
+        key = (meta["model"], meta.get("claude_code_version", "unknown"), meta["bc_version"],
+               meta["tenant_type"])
         dates, runs = groups.setdefault(key, (set(), []))
         dates.add(meta["date"])
         runs += [run for run in batch["runs"] if not run["warmup"]]
@@ -90,9 +92,9 @@ def render(batches):
     if not groups:
         todo = "TODO(José)"
         lines += ["", "No runs yet. The tables below are empty."]
-        groups = {(todo, todo, todo): ({todo}, [])}
-    for (model, bc_version, tenant_type), (dates, runs) in sorted(groups.items()):
-        lines += [""] + _section(model, bc_version, tenant_type, dates, runs)
+        groups = {(todo, todo, todo, todo): ({todo}, [])}
+    for key, (dates, runs) in sorted(groups.items()):
+        lines += [""] + _section(*key, dates, runs)
     return "\n".join(lines) + "\n"
 
 

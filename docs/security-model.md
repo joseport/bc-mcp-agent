@@ -53,9 +53,8 @@ The standard pages return far more than matching needs, such as vendor addresses
 Variant B returns less, which is one reason to prefer it.
 
 **Data leaves Business Central.** Whatever a tool returns is sent to the model
-provider. The Gemini free tier uses content to improve Google's products
-([pricing](https://ai.google.dev/gemini-api/docs/pricing)). Use it with CRONUS
-and demo data only.
+provider. The evaluation uses Claude Code, so it goes to Anthropic under the
+terms of the account that runs it. Use CRONUS and demo data only.
 
 ## Writes and human approval
 
@@ -109,7 +108,7 @@ vendor invoice number, line description.
 | The model posts, deletes or changes data | No write tool exists and the user has read access only | Nothing through this server, if both layers are configured as above |
 | Instructions in line descriptions | Variant B does not return them | Variant A does |
 | Instructions in vendor name or invoice number | Instructions tell the model that field values are data | These fields are still returned. This mitigation is weak. |
-| The model uses **other** client tools, such as a terminal or web access, to act or send data out | Restrict the client to this MCP server's tools. The evaluation script offers no other tools. | Planned for VS Code, not configured yet |
+| The model uses **other** client tools, such as a terminal or web access, to act or send data out | Restrict the client to this MCP server's tools. The evaluation script turns off the built-in tools of Claude Code. | Planned for VS Code, not configured yet |
 
 The demo data contains three injection attempts (cases EV-16 to EV-18). There are
 no results yet, so no claim is made about how the model handles them.

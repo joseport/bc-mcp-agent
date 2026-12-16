@@ -9,6 +9,7 @@ No runs yet. The tables below are empty.
 
 ## Model TODO(José)
 
+- Agent: Claude Code TODO(José)
 - Dates: TODO(José)
 - Business Central version: TODO(José)
 - Tenant type: TODO(José)
