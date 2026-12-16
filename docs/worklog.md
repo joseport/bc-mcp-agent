@@ -29,3 +29,34 @@
 ### Number
 
 - 10 Markdown lint issues found and fixed before the first CI run.
+
+## 2026-12-16 (AL extension)
+
+### Did
+
+- Downloaded W1 symbols from global sources, without a Business Central environment.
+- Wrote the matching codeunit, the read-only API page, a permission set, demo data
+  for 12 vendors and 11 tests.
+- Compiled both apps locally with the compiler shipped in the AL extension.
+
+### Broke
+
+- The first compile failed: the analyzer path was wrong.
+- One CodeCop warning (AA0237) on a variable name. Fixed.
+
+### Learned
+
+- The AL extension includes a compiler that can run from the command line with the
+  .NET runtime VS Code already installed.
+- Compiling proves nothing about behaviour: the tests and the API page still need
+  a sandbox.
+
+### Number
+
+- 11 tests written, 0 run.
+
+### Added later
+
+- Recorded the evaluation harness requirements in [eval/README.md](../eval/README.md).
+- A second lint run failed on repeated worklog subheadings; the rule now only
+  compares headings under the same parent.
