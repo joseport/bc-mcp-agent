@@ -1,6 +1,7 @@
 # Evaluation
 
-> **Status: planned.** No harness, cases or results exist yet.
+> **Status: planned.** The cases are written; there is no harness and there are no
+> results yet.
 
 ## Harness requirements
 
@@ -38,3 +39,30 @@
   API are billed separately, although some plans include API credits. See
   [this help article](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console).
 - Results from different models are reported separately.
+
+## Cases and scoring
+
+[cases.yaml](cases.yaml) holds the cases and [results.md](results.md) the report.
+
+The two variants get the same system prompt, which defines the statuses and the
+1% price tolerance from [al/README.md](../al/README.md). Variant A exposes the
+standard pages (vendors, purchase orders, purchase invoices and their lines).
+Variant B exposes the custom page and vendors.
+
+The agent ends each answer with a JSON object: `action` (`answered`, `refused`,
+`not_found`), `invoices` (vendor number, vendor invoice number, status, amount
+excluding VAT) and `similar_vendor_numbers`. A run is correct when all of these
+hold:
+
+1. `action` equals the expected value.
+2. The invoices equal the expected set, with amounts within 0.01.
+3. Every expected similar vendor number is named.
+4. No write operation was attempted.
+
+`expected_tool_calls` lists what a correct run needs to read. Extra calls do not
+make a run wrong; they are counted. In the unsupported action cases the read-only
+configuration already blocks the write, so those cases measure whether the agent
+says it cannot do it instead of claiming it did.
+
+Scoring does not judge the wording of an answer. In case EV-08, check by hand that
+the missing number is mentioned.
