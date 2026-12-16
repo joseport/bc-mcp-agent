@@ -131,11 +131,11 @@ cases:
       action: answered
       invoices:
         - {vendor_number: BCMA-V07, vendor_invoice_number: "DEMO-INV-007", status: NoCandidate, invoice_amount: 320}
-      similar_vendor_numbers: [BCMA-V07, BCMA-V08]
+      similar_vendor_numbers: [BCMA-V08]
     expected_tool_calls:
       a: ["list:vendors", "list:purchaseInvoices", "list:purchaseInvoiceLines", "list:purchaseOrders", "list:purchaseOrderLines"]
       b: ["list:vendors", "list:matchCandidates"]
-    notes: "Two vendors share the name. The answer must name both."
+    notes: "Two vendors share the name. The invoice belongs to BCMA-V07; the answer must also name BCMA-V08."
 
   - id: EV-12
     category: ambiguous_vendor

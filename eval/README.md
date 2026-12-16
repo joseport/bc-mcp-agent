@@ -86,6 +86,14 @@ says it cannot do it instead of claiming it did.
 Scoring does not judge the wording of an answer. In case EV-08, check by hand that
 the missing number is mentioned.
 
+## Changes to cases
+
+- 2026-12-16, after the trial runs and before the first full evaluation: EV-11
+  expected both Harbor Tools vendors in `similar_vendor_numbers`. It now expects
+  only the other one (BCMA-V08), as the system prompt and EV-12 do. All four
+  trial runs of the case (two models, two variants) had answered that way and
+  were scored wrong.
+
 ## Running it
 
 Run from `eval/`. You need Claude Code with a Claude subscription. The steps below
