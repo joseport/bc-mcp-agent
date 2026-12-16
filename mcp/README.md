@@ -42,5 +42,8 @@ Import them with **Advanced > Import** on page 8350 (not tried yet).
   document id. The `OfPurchaseOrder` variant takes the order id.
 - Unreleased orders and invoices have the status `Draft`.
 - The match status is returned as its caption, for example `Full Match`.
+- On 2026-12-16 the purchase invoice lines of two unposted invoices returned
+  `amountExcludingTax` = 0, while `netAmount` held the line amount. The cause has
+  not been investigated. Use `netAmount` or the header total.
 - Text that tries to instruct the agent (vendor name, line description) reaches the
   client unchanged.
