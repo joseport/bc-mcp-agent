@@ -26,3 +26,15 @@
   See [non-Microsoft hosts](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/use-mcp-server-non-microsoft).
 - The model API key stays in `.env`, which is git-ignored.
 - Raw results must not contain tokens, tenant IDs or environment names.
+
+## Model provider
+
+- First choice: the Gemini API free tier. Content sent on the free tier is used to
+  improve Google's products, so only CRONUS and project demo data may be sent.
+  See [pricing](https://ai.google.dev/gemini-api/docs/pricing).
+- Rate limits depend on the model and project. Check them in Google AI Studio
+  before planning the runs.
+- Anthropic is a possible second provider. A Claude subscription and the Claude
+  API are billed separately, although some plans include API credits. See
+  [this help article](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console).
+- Results from different models are reported separately.

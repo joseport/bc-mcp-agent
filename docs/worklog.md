@@ -60,3 +60,5 @@
 - Recorded the evaluation harness requirements in [eval/README.md](../eval/README.md).
 - A second lint run failed on repeated worklog subheadings; the rule now only
   compares headings under the same parent.
+- Chose the Gemini free tier as the first model provider for the evaluation, and
+  added the GitHub remote.
