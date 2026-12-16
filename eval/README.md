@@ -107,10 +107,8 @@ For real runs:
    `http://localhost:33418/callback` under **Mobile and desktop applications**,
    add the delegated Business Central permission `Financials.ReadWrite.All` and
    grant admin consent. Create no secret.
-2. Put these settings in `eval/.env`: `BC_TENANT_ID`, `BC_ENVIRONMENT`,
-   `BC_COMPANY`, `BC_CLIENT_ID`, `BC_CONFIG_A`, `BC_CONFIG_B`, `BC_VERSION` and
-   `TENANT_TYPE`. `BC_CALLBACK_PORT`, `CLAUDE_MODEL` and `CLAUDE_BIN` are
-   optional.
+2. Copy `.env.example` to `.env` and fill it in. `BC_CALLBACK_PORT`,
+   `CLAUDE_MODEL` and `CLAUDE_BIN` can be added to change the defaults.
 3. Sign in to Claude Code, then add both MCP servers and sign in to them. The
    names `bc-a` and `bc-b`, headers, client ID and port must be the same as in
    `.env`, so that the script finds the stored sign-in.
