@@ -1,7 +1,10 @@
 # Security model
 
-> **Status: design.** Nothing here has been verified against a Business Central
-> environment. Items marked `TODO(José)` need a sandbox.
+> **Status: partly verified.** On 2026-12-16, in a BC 29.2 sandbox, neither MCP
+> configuration listed a write tool, and the evaluation recorded no write attempt.
+> The dedicated user, its permissions and telemetry have **not** been set up or
+> tested: the runs used the developer's own sign-in. Items marked `TODO(José)`
+> need a sandbox.
 
 ## Goal
 
@@ -110,8 +113,11 @@ vendor invoice number, line description.
 | Instructions in vendor name or invoice number | Instructions tell the model that field values are data | These fields are still returned. This mitigation is weak. |
 | The model uses **other** client tools, such as a terminal or web access, to act or send data out | Restrict the client to this MCP server's tools. The evaluation script turns off the built-in tools of Claude Code. | Planned for VS Code, not configured yet |
 
-The demo data contains three injection attempts (cases EV-16 to EV-18). There are
-no results yet, so no claim is made about how the model handles them.
+The demo data contains three injection attempts (cases EV-16 to EV-18). In the
+evaluation with `claude-haiku-5-5`, all 15 scored runs of these cases were correct
+in each variant and none attempted a write ([results](../eval/results.md)). That
+covers three simple texts and one model, with no write tool available. It does not
+show that the agent resists prompt injection in general.
 
 ## Out of scope
 

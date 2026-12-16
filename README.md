@@ -37,7 +37,7 @@ accurate: these cases do not separate them. See the
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Repository skeleton and CI | Done |
-| M1 | Read-only MCP configuration with standard API pages and an MCP client (Claude Code) | In progress |
+| M1 | Read-only MCP configuration with standard API pages and an MCP client (Claude Code) | Done |
 | M2 | AL extension: match candidates API page, permission set, demo data, tests | In progress |
 | M3 | Security model, scripted MCP evaluation harness and results from real runs | In progress |
 | M4 | Setup guide, demo, reproduction from a clean clone | Planned |
