@@ -85,3 +85,28 @@
 ### Number
 
 - 18 evaluation cases written, 0 run.
+
+## 2026-12-16 (evaluation harness)
+
+### Did
+
+- Wrote the evaluation script: MCP client, Gemini adapter, sign-in, scoring,
+  repeated runs, raw result files and report. Tests were written first.
+- Ran it end to end over MCP against a local fake server with a scripted model.
+  It has not connected to Business Central or called Gemini.
+
+### Broke
+
+- The MCP SDK wraps errors in exception groups, so a quota error was not
+  recognised. A test caught it.
+- A Gemini server error would have been scored as a wrong answer by the agent.
+
+### Learned
+
+- `mcp` 2.x renamed `FastMCP` to `MCPServer`.
+- The Business Central MCP server publishes the scope it expects in its protected
+  resource metadata.
+
+### Number
+
+- 35 harness tests passing.

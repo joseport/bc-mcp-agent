@@ -34,3 +34,8 @@ Checked on the same date; to be confirmed against a real sandbox.
 | Headers in GitHub Copilot CLI | The overview says `EnvironmentName` can be omitted; the non-Microsoft hosts page says it is required. |
 | Headers in Copilot Studio | The overview says `TenantId` is required; the configuration and Copilot Studio pages say it is not. |
 | Headers in VS Code | The configuration page lists three omittable headers; the VS Code page lists four (it includes `ConfigurationName`, which is optional for every host). |
+
+## MCP server sign-in metadata
+
+- [Protected resource metadata](https://mcp.businesscentral.dynamics.com/.well-known/oauth-protected-resource):
+  public endpoint that lists the scope the evaluation script requests.
