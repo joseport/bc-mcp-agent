@@ -1,7 +1,7 @@
 # MCP configuration
 
 > **Status: working in a sandbox.** Checked on 2026-12-16 with Business Central 29.2
-> and Claude Code as the client. The exported configuration files are not here yet.
+> and Claude Code as the client.
 
 ## Configurations
 
@@ -12,6 +12,12 @@ and **Validate** reported no warnings.
 | --- | --- | --- |
 | `BCMA-A` | Vendors (30010), purchase invoices (30042) and lines (30047), purchase orders (30066) and lines (30067) | The model does the matching |
 | `BCMA-B` | BCMA Match Candidates API (50100), vendors (30010) | AL does the matching |
+
+## Exported files
+
+[bcma-a.json](bcma-a.json) and [bcma-b.json](bcma-b.json) are the unmodified exports
+(**Advanced > Export**). They hold no tenant, environment, company or user data.
+Import them with **Advanced > Import** on page 8350 (not tried yet).
 
 ## Tools the server exposes
 
