@@ -72,12 +72,15 @@ against W1 symbols. Other localizations have not been tried.
    git clone https://github.com/joseport/bc-mcp-agent.git
    ```
 
-2. Publish the AL app and create the demo data:
-   [al/README.md](al/README.md#publish-to-your-sandbox).
-3. In Business Central, open
-   [MCP Server Configurations](https://businesscentral.dynamics.com/?page=8350),
-   select **Advanced > Import** and import [mcp/bcma-a.json](mcp/bcma-a.json) and
-   [mcp/bcma-b.json](mcp/bcma-b.json) (import not tried yet). For each one, check
+2. Install the app and create the demo data. In the sandbox, open **Extension
+   Management**, choose **Manage > Upload Extension** and upload
+   [al/dist/bc-mcp-invoice-matching_0.1.0.0.app](al/dist/). Then open
+   **BC MCP Demo Data** and run **Create Demo Data**. To compile it yourself
+   instead, see [al/README.md](al/README.md#publish-to-your-sandbox).
+3. In your sandbox, open the list **Model Context Protocol (MCP) Server
+   Configurations** (page 8350), select **Advanced > Import** on the list and import [mcp/bcma-a.json](mcp/bcma-a.json) and
+   [mcp/bcma-b.json](mcp/bcma-b.json) (import not tried yet; if the action is missing, create them by hand from
+   [mcp/README.md](mcp/README.md#configurations)). For each one, check
    that **Unblock Edit Tools** is off, run **Validate** and turn on **Active**.
 4. In the [Microsoft Entra admin center](https://entra.microsoft.com), register an
    app with the redirect URI `http://localhost:33418/callback` under **Mobile and

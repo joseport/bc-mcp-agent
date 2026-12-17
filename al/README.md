@@ -16,6 +16,14 @@ Open `bc-mcp-agent.code-workspace` in VS Code, then run
 **AL: Download Symbols from Global Sources** once for each project. Build `app`
 before `test`: the test app reads the built app from `../app`.
 
+## Built package
+
+[dist/](dist/) holds the compiled app, version 0.1.0.0, built from the source in
+`app`. Upload it in **Extension Management**, or compile it yourself as below.
+Microsoft has
+[deprecated that upload page](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-deploy-tenant-customization)
+in favour of the Admin Center. The file is updated by hand when the source changes.
+
 ## Publish to your sandbox
 
 1. Copy `launch.example.json` to `app/.vscode/launch.json` and replace the two
