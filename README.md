@@ -62,6 +62,10 @@ rights to configure MCP (`MCP - ADMIN`) and to register a Microsoft Entra app,
 VS Code with the AL Language extension, Claude Code with a Claude subscription,
 and Python 3.12.
 
+The demo data needs a CRONUS demo company: it uses the company's items and vendor
+posting setup. It was tested with `CRONUS USA, Inc.`, and the apps were compiled
+against W1 symbols. Other localizations have not been tried.
+
 1. Clone the repository.
 
    ```bash
