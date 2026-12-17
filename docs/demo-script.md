@@ -1,18 +1,19 @@
 # Demo script (60 to 90 seconds)
 
-> **Status: not rehearsed or recorded.** The answers below are what the expected
-> statuses in [cases.yaml](../eval/cases.yaml) say; the model words them differently
-> each time.
+> **Status: questions rehearsed, not recorded.** On 2026-12-17 the three questions
+> were run once with `claude-haiku-5-5` in print mode and gave the answers
+> described below. The model words them differently each time.
 
 ## Before recording
 
 1. Publish the app, create the demo data and sign in: [setup](../README.md#setup).
 2. In the empty demo folder, only the `bc-b` server is added.
-3. Start the agent without built-in tools and with the evaluated instructions.
-   Replace the path with your clone.
+3. Start the agent without built-in tools. It gets the evaluated instructions
+   without the JSON answer format, which is only needed for scoring. Replace the
+   path with your clone.
 
    ```bash
-   claude --tools "" --system-prompt "$(cat ../bc-mcp-agent/eval/system-prompt.md)"
+   claude --model claude-haiku-5-5 --tools "" --system-prompt "$(sed '/^## Answer/,$d' ../bc-mcp-agent/eval/system-prompt.md)"
    ```
 
 4. **Never show** the tenant ID, environment name, client ID or your email: do not
