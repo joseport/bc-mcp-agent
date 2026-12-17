@@ -4,9 +4,9 @@ A small AI agent on Microsoft Dynamics 365 Business Central that reviews pending
 purchase invoices against open purchase orders, proposes matches and reports
 mismatches. It connects through the Business Central MCP server.
 
-> **Status: in progress.** The AL app is published to a sandbox and its demo
-> results were read back through the Business Central MCP server. The evaluation
-> was run once with one model. The 11 AL tests passed in the sandbox.
+> **Status: M0 to M4 done.** The AL app runs in a sandbox, the evaluation was
+> run once with one model, the 11 AL tests passed and the setup was repeated in a
+> second sandbox. Telemetry is not set up; M5 and M6 are planned.
 
 ## Demo
 
@@ -63,9 +63,9 @@ and the [raw files](eval/results/).
 
 ## Setup
 
-The developer followed these steps in a second sandbox on 2026-12-17. They have
-not been timed, nor followed by another person, and the MCP configuration import
-was not confirmed.
+The developer repeated the setup from a clone in a second sandbox on 2026-12-17,
+in under 30 minutes. The Microsoft Entra app was already registered, and nobody
+else has followed these steps yet.
 
 You need: a Business Central online **sandbox** with a CRONUS company (version 29),
 rights to configure MCP (`MCP - ADMIN`) and to register a Microsoft Entra app,
@@ -87,11 +87,10 @@ against W1 symbols. Other localizations have not been tried.
    [al/dist/bc-mcp-invoice-matching_0.1.0.0.app](al/dist/). Then open
    **BC MCP Demo Data** and run **Create Demo Data**. To compile it yourself
    instead, see [al/README.md](al/README.md#publish-to-your-sandbox).
-3. In your sandbox, open the list **Model Context Protocol (MCP) Server
-   Configurations** (page 8350), select **Advanced > Import** on the list and import [mcp/bcma-a.json](mcp/bcma-a.json) and
-   [mcp/bcma-b.json](mcp/bcma-b.json) (import not tried yet; if the action is missing, create them by hand from
-   [mcp/README.md](mcp/README.md#configurations)). For each one, check
-   that **Unblock Edit Tools** is off, run **Validate** and turn on **Active**.
+3. In your sandbox, open **Model Context Protocol (MCP) Server Configurations**
+   (page 8350) and create `BCMA-A` and `BCMA-B` with the pages listed in
+   [mcp/README.md](mcp/README.md#configurations), allowing **Read** only. Leave
+   **Unblock Edit Tools** off, run **Validate** and turn on **Active**.
 4. In the [Microsoft Entra admin center](https://entra.microsoft.com), register an
    app with the redirect URI `http://localhost:33418/callback` under **Mobile and
    desktop applications**. Add the delegated Business Central permission
@@ -158,8 +157,8 @@ Details, prompt injection risks and open items:
 | M0 | Repository skeleton and CI | Done |
 | M1 | Read-only MCP configuration with standard API pages and an MCP client (Claude Code) | Done |
 | M2 | AL extension: match candidates API page, permission set, demo data, tests | Done |
-| M3 | Security model, scripted MCP evaluation harness and results from real runs | In progress |
-| M4 | Setup guide, demo, reproduction from a clean clone | In progress |
+| M3 | Security model, scripted MCP evaluation harness and results from real runs | Done |
+| M4 | Setup guide, demo, reproduction from a clean clone | Done |
 | M5 | Match proposal with human approval that creates a draft | Planned |
 | M6 | Copilot Studio client, tested in the test chat panel | Planned |
 

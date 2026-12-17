@@ -119,7 +119,8 @@ traces
 The documented dimensions of this event do not include the tool arguments or the
 returned data, so it shows what was called, not what was read.
 
-`TODO(José)`: enable telemetry and confirm that the events appear.
+Telemetry is **not set up** in this project, so these events have not been
+checked.
 
 ## Prompt injection
 

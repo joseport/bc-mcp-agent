@@ -17,7 +17,11 @@ and **Validate** reported no warnings.
 
 [bcma-a.json](bcma-a.json) and [bcma-b.json](bcma-b.json) are the unmodified exports
 (**Advanced > Export**). They hold no tenant, environment, company or user data.
-Import them with **Advanced > Import** on page 8350 (not tried yet).
+
+Microsoft documents an **Advanced > Import** action
+([source](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/configure-mcp-server#export-and-import-mcp-server-configurations)),
+but the developer did not find it in the sandbox. Creating the two configurations
+by hand from the table above worked (2026-12-17).
 
 ## Tools the server exposes
 

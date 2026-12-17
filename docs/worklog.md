@@ -258,3 +258,15 @@ custom AL page.
 ### One real number
 
 12 of 12 demo invoices read with three permission sets.
+
+## 2026-12-17 — Closing M3 and M4
+
+### What we did
+
+- Marked M3 and M4 done. Telemetry stays out: it is not set up.
+- The setup guide now creates the MCP configurations by hand, which worked.
+
+### One real number
+
+Setup repeated in a second sandbox in under 30 minutes, with the Entra app
+already registered.
