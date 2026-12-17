@@ -222,6 +222,11 @@ custom AL page.
 ### What I learned
 
 - A passing test reports no output in VS Code.
+- AL tests can be run from the VS Code Test Explorer against an online sandbox,
+  without the test tool page in Business Central. Its **Publish & Run** profile
+  publishes the test app first. It needs BC 28 or newer
+  ([Microsoft Learn](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-explorer-vscode)).
+  Tests run this way do not execute under a test runner codeunit. Post idea.
 
 ### One real number
 
