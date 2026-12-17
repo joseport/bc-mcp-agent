@@ -1,8 +1,10 @@
 # Demo script (60 to 90 seconds)
 
-> **Status: questions rehearsed, not recorded.** On 2026-12-17 the three questions
-> were run once with `claude-haiku-5-5` in print mode and gave the answers
-> described below. The model words them differently each time.
+> **Status: terminal part recorded.** On 2026-12-17 the three questions were
+> recorded with Claude Code 2.1.351 and `claude-haiku-5-5`, without narration:
+> [media/demo.gif](media/demo.gif). The diagram, configuration and results rows of
+> the script are not in the recording. The model words its answers differently
+> each time.
 
 ## Before recording
 

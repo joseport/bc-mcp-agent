@@ -8,6 +8,14 @@ mismatches. It connects through the Business Central MCP server.
 > results were read back through the Business Central MCP server. The evaluation
 > was run once with one model. The 11 AL tests passed in the sandbox.
 
+## Demo
+
+Three questions to the agent: a price mismatch, an invoice with no candidate
+order, and a request to post that it refuses. Recorded on 2026-12-17 with Claude
+Code 2.1.351 and `claude-haiku-5-5`, on CRONUS demo data.
+
+![Terminal recording of the agent answering three questions about purchase invoices](docs/media/demo.gif)
+
 ## Why
 
 Matching a purchase invoice to its purchase order is routine work: find the order,
