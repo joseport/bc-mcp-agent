@@ -63,7 +63,9 @@ and the [raw files](eval/results/).
 
 ## Setup
 
-These steps have **not** yet been reproduced from a clean clone or timed.
+The developer followed these steps in a second sandbox on 2026-12-17. They have
+not been timed, nor followed by another person, and the MCP configuration import
+was not confirmed.
 
 You need: a Business Central online **sandbox** with a CRONUS company (version 29),
 rights to configure MCP (`MCP - ADMIN`) and to register a Microsoft Entra app,
@@ -108,7 +110,9 @@ against W1 symbols. Other localizations have not been tried.
    ```
 
 7. Run `claude` in that folder, open `/mcp`, choose **bc-b** and
-   **Authenticate**.
+   **Authenticate**. Sign in with a dedicated user that has the permission sets
+   `LOGIN`, `D365 BASIC` and `BCMA Read`
+   ([why](docs/security-model.md#identity-and-permissions)).
 8. Ask: *Review the pending purchase invoice with vendor invoice number
    DEMO-INV-002.* The expected status is `PriceMismatch`.
 
@@ -119,7 +123,7 @@ To run the evaluation, see [eval/README.md](eval/README.md#running-it).
 | Layer | What it does here |
 | --- | --- |
 | MCP configuration | Only **Allow Read**; no write tool is listed |
-| Business Central permissions | The boundary that holds if a client file is edited. A dedicated read-only user is **not set up yet** |
+| Business Central permissions | The boundary that holds if a client file is edited. Tested user: no direct write on vendors or purchase documents |
 | Evaluation client | Claude Code without built-in tools and with one MCP server |
 
 Data returned by the tools is sent to the model provider, so use demo data only.

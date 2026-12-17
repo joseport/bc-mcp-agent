@@ -58,3 +58,9 @@ Checked on 2026-12-16.
 - [Testing the application](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-testing-application)
 - [Run AL tests from Visual Studio Code](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-explorer-vscode)
 - [Install and run the Test Toolkit](https://learn.microsoft.com/en-us/training/modules/introduction-test-automation/3-install-run-test-toolkit)
+
+## Permissions
+
+Checked on 2026-12-17.
+
+- [Assign permissions to users and groups](https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions)

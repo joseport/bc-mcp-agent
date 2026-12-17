@@ -231,3 +231,30 @@ custom AL page.
 ### One real number
 
 11 of 11 tests passed.
+
+## 2026-12-17 — Second sandbox, demo and least-privilege user
+
+### What we did
+
+- Installed the built app in a second sandbox and shipped it in `al/dist/`.
+- Recorded the terminal part of the demo and added it to the README.
+- Gave the agent user `LOGIN`, `D365 BASIC` and `BCMA Read`; both MCP
+  configurations returned the 12 demo invoices.
+
+### What broke
+
+- The demo script mixed what to show with what to type.
+- The new user had `D365 BUS PREMIUM`, so it could write.
+- With the reduced permissions the Purchase Invoices page did not open, because of
+  the Payables Agent extension.
+- The developer did not find the MCP configuration import action.
+
+### What I learned
+
+- A user without `SUPER` can still have full business access.
+- `D365 BASIC` grants indirect insert and modify on purchase documents, and direct
+  write on their comment lines.
+
+### One real number
+
+12 of 12 demo invoices read with three permission sets.

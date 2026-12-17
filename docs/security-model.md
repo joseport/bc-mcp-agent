@@ -1,10 +1,10 @@
 # Security model
 
-> **Status: partly verified.** On 2026-12-16, in a BC 29.2 sandbox, neither MCP
-> configuration listed a write tool, and the evaluation recorded no write attempt.
-> The dedicated user, its permissions and telemetry have **not** been set up or
-> tested: the runs used the developer's own sign-in. Items marked `TODO(José)`
-> need a sandbox.
+> **Status: partly verified.** Neither MCP configuration listed a write tool
+> (2026-12-16) and the evaluation recorded no write attempt. A dedicated user with
+> three permission sets read the demo data through both configurations
+> (2026-12-17, BC 29.2 sandbox). No write was attempted with that user, and
+> telemetry is not set up. The evaluation runs used the developer's own sign-in.
 
 ## Goal
 
@@ -35,13 +35,35 @@ The MCP server acts with the signed-in user's identity and permissions
 No client secret is stored anywhere.
 
 - Use a dedicated user for the agent. An administrator account defeats the point.
-- The extension ships the permission set `BCMA Read`: read access to purchase
-  headers, purchase lines and vendors, plus execution of the matching objects.
-- The user also needs permissions to sign in and to run the standard API pages.
-  `TODO(José)`: find the smallest set that works and list it here.
+- Permission sets used: `LOGIN`, `D365 BASIC` and `BCMA Read`. They were enough to
+  read the demo data. Whether all three are needed was not tested.
+- Check what the user already has. The new user had `D365 BUS PREMIUM`, which
+  gives full business access; it was removed. Not being `SUPER` is not enough,
+  because permission sets add up.
+- The extension ships `BCMA Read`: read access to purchase headers, purchase
+  lines and vendors, plus execution of the matching objects.
 - Administrators configure the server with `MCP - ADMIN`. The agent user must not
   have it.
-- `TODO(José)`: with the agent user, confirm that a write through the API fails.
+
+### Effective permissions of the agent user
+
+Read on the **Effective Permissions** page:
+
+| Table data | Read | Insert and modify | Delete |
+| --- | --- | --- | --- |
+| Vendor, Purchase Header, Purchase Line | Yes | Indirect | None |
+| Purch. Comment Line, Sales Comment Line | Yes | Yes | Yes |
+
+**Indirect** means the user can write only through another object that has the
+permission, such as a codeunit
+([source](https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions)).
+So the user cannot edit these three tables directly, but is **not** read-only
+everywhere: `D365 BASIC` grants direct write access to some tables. For the agent,
+the MCP configuration is what exposes no write operation or action.
+
+With these permission sets the **Purchase Invoices** page did not open: the
+**Payables Agent** extension reads posted purchase invoices when the page opens.
+Reading through the API was not affected.
 
 ## What the agent can see
 
